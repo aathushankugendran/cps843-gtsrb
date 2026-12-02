@@ -221,3 +221,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# --- CPS 843 project-specific ---
+
+# Dataset (~300 MB — never commit)
+data/
+*.ppm
+*.zip
+
+# Model artifacts
+*.pth
+*.pt
+*.pkl
+*.joblib
+checkpoints/
+
+# Training run output
+runs/
+wandb/
+results/logs/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
