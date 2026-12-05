@@ -2,7 +2,7 @@
  
 Hand-crafted features versus learned representations under a shared evaluation protocol.
  
-**CPS 843 — Introduction to Computer Vision | Group 19 | Toronto Metropolitan University**
+**CPS 843 — Introduction to Computer Vision | Group 19 | **
  
 ---
  
