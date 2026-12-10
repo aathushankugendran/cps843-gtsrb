@@ -1,0 +1,99 @@
+{
+  "reference_config": {
+    "name": "cnn32",
+    "track": "deep",
+    "seed": 1337,
+    "image_size": 32,
+    "clahe": true,
+    "clahe_clip": 2.0,
+    "clahe_grid": 8,
+    "color_space": "rgb",
+    "val_fraction": 0.2,
+    "split_mode": "track",
+    "classifier": "linear_svm",
+    "hog_orientations": 9,
+    "hog_pixels_per_cell": 8,
+    "hog_cells_per_block": 2,
+    "hog_block_norm": "L2-Hys",
+    "color_hist": false,
+    "svm_c": 1.0,
+    "rbf_c": 10.0,
+    "rbf_gamma": "scale",
+    "rbf_subsample": 10000,
+    "rf_trees": 300,
+    "arch": "compact_cnn",
+    "epochs": 30,
+    "batch_size": 128,
+    "lr": 0.003,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.05,
+    "class_weighted_loss": true,
+    "augment": true,
+    "aug_degrees": 10.0,
+    "aug_translate": 0.1,
+    "aug_scale": 0.1,
+    "aug_brightness": 0.3,
+    "aug_contrast": 0.3,
+    "pretrained": false,
+    "amp": true,
+    "num_workers": 2
+  },
+  "resolution": [
+    {
+      "image_size": 24,
+      "run": "cnn32_res24",
+      "val_accuracy": 0.985878,
+      "val_macro_f1": 0.978773
+    },
+    {
+      "image_size": 32,
+      "run": "cnn32_res32",
+      "val_accuracy": 0.991476,
+      "val_macro_f1": 0.986939
+    },
+    {
+      "image_size": 48,
+      "run": "cnn32_res48",
+      "val_accuracy": 0.98855,
+      "val_macro_f1": 0.981549
+    }
+  ],
+  "no_clahe": {
+    "run": "cnn32_no_clahe",
+    "overrides": {
+      "clahe": false
+    },
+    "val_accuracy": 0.994148,
+    "val_macro_f1": 0.994704
+  },
+  "no_augmentation": {
+    "run": "cnn32_no_augmentation",
+    "overrides": {
+      "augment": false
+    },
+    "val_accuracy": 0.989567,
+    "val_macro_f1": 0.985741
+  },
+  "no_class_weighting": {
+    "run": "cnn32_no_class_weighting",
+    "overrides": {
+      "class_weighted_loss": false
+    },
+    "val_accuracy": 0.993384,
+    "val_macro_f1": 0.991127
+  },
+  "random_split_LEAKY": {
+    "run": "cnn32_random_split_LEAKY",
+    "overrides": {
+      "split_mode": "random"
+    },
+    "val_accuracy": 0.998087,
+    "val_macro_f1": 0.998146
+  },
+  "leakage_inflation": {
+    "track_aware_val_accuracy": 0.991476,
+    "random_split_val_accuracy": 0.998087,
+    "inflation": 0.006611,
+    "note": "Validation accuracy a random split would have reported, minus the honest track-aware number. Positive values are leakage, not learning."
+  }
+}
