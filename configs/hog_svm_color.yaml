@@ -1,0 +1,11 @@
+# HOG discards colour, yet GTSRB signs are colour-coded. This is the fairest
+# version of the hand-crafted track.
+name: hog_svm_color
+track: classical
+seed: 1337
+image_size: 32
+clahe: true
+split_mode: track
+classifier: linear_svm
+color_hist: true
+svm_c: 1.0
