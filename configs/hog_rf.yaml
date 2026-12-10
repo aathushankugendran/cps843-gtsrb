@@ -1,0 +1,9 @@
+# Untuned on purpose: a reference point against the published 96.14%.
+name: hog_rf
+track: classical
+seed: 1337
+image_size: 32
+clahe: true
+split_mode: track
+classifier: random_forest
+rf_trees: 300
