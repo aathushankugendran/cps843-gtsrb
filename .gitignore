@@ -252,3 +252,7 @@ cache/*.npz
 checkpoints/*.pt
 .ipynb_checkpoints/
 tests/fixture/
+
+# fresh-run outputs (kept separate from the submitted results/ and figures/)
+results_rerun/
+figures_rerun/
