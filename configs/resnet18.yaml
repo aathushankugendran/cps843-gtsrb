@@ -1,0 +1,21 @@
+# 64px rather than 48px. The stock ResNet-18 stem downsamples 32x, so the final
+# feature map is 2x2 at BOTH 48px and 64px, but 64px keeps larger intermediate maps
+# (4x4 instead of 3x3 at layer3) and every pretrained weight. The resolution
+# difference from the 32px tracks must be stated in the protocol section.
+name: resnet18
+track: deep
+seed: 1337
+arch: resnet18
+pretrained: true
+image_size: 64
+clahe: true
+split_mode: track
+epochs: 12
+batch_size: 128
+lr: 0.0005
+weight_decay: 0.0001
+label_smoothing: 0.05
+class_weighted_loss: true
+augment: true
+amp: true
+num_workers: 2
