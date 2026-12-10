@@ -3,6 +3,7 @@
 #
 #   ./run_all.sh                      full study
 #   FAST=1 ./run_all.sh               short epochs, skip RBF + ablations (~15 min)
+#   RESULTS_DIR=out FIGURES_DIR=out_fig ./run_all.sh   write outputs elsewhere (own test ledger)
 #   RUN_SWEEP=1 ./run_all.sh          also run the exploratory HOG hyper-parameter sweep (slow)
 #   EPOCHS=40 ./run_all.sh            override deep-model epochs
 #   SKIP_ABLATIONS=1 ./run_all.sh     time-boxed: drop the ablation suite
@@ -18,6 +19,20 @@ set -euo pipefail
 export PYTORCH_ENABLE_MPS_FALLBACK=1
 
 cd "$(dirname "$0")"
+
+# Where outputs go. A fresh training run needs its own results folder and test ledger,
+# otherwise the committed ledger (one test scoring per model) refuses the repeat.
+# Default: results/ on a clean clone; results_rerun/ if results/ already holds a ledger.
+if [[ -z "${RESULTS_DIR:-}" ]]; then
+  if [[ -s results/test_evaluation_log.jsonl ]]; then
+    RESULTS_DIR=results_rerun; FIGURES_DIR="${FIGURES_DIR:-figures_rerun}"
+    echo "NOTE: results/ already contains the submitted test ledger; writing this run to $RESULTS_DIR/ and $FIGURES_DIR/."
+  else
+    RESULTS_DIR=results; FIGURES_DIR="${FIGURES_DIR:-figures}"
+  fi
+fi
+FIGURES_DIR="${FIGURES_DIR:-figures_rerun}"
+export GTSRB_RESULTS="$RESULTS_DIR" GTSRB_FIGURES="$FIGURES_DIR"
 
 EPOCHS="${EPOCHS:-30}"
 RESNET_EPOCHS="${RESNET_EPOCHS:-12}"
@@ -102,5 +117,5 @@ EXPECTED="cnn32 hog_svm hog_svm_color hog_rf"
 [[ "${SKIP_RESNET:-0}" != "1" ]] && EXPECTED="$EXPECTED resnet18 resnet18_scratch"
 python -m src.check_runs --split test --expect $EXPECTED
 
-printf '\n\033[1mDone.\033[0m results/ holds every number, figures/ every figure.\n'
-printf 'Main table: results/report_tables.md\n'
+printf '\n\033[1mDone.\033[0m $RESULTS_DIR/ holds every number, $FIGURES_DIR/ every figure.\n'
+printf 'Main table: $RESULTS_DIR/report_tables.md\n'
