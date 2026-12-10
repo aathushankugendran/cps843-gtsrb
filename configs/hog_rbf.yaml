@@ -1,0 +1,12 @@
+# RBF is fitted on a stratified subsample: a full 31k x 324 RBF fit is
+# O(n^2)-ish and can take 30+ minutes. The subsample size is reported.
+name: hog_rbf
+track: classical
+seed: 1337
+image_size: 32
+clahe: true
+split_mode: track
+classifier: rbf_svm
+rbf_c: 10.0
+rbf_gamma: scale
+rbf_subsample: 10000
