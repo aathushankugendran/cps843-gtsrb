@@ -245,3 +245,10 @@ results/logs/
 .idea/
 .DS_Store
 Thumbs.db
+__pycache__/
+*.pyc
+data/raw/
+cache/*.npz
+checkpoints/*.pt
+.ipynb_checkpoints/
+tests/fixture/
