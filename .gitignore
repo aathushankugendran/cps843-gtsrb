@@ -224,7 +224,7 @@ __marimo__/
 # --- CPS 843 project-specific ---
 
 # Dataset (~300 MB — never commit)
-data/
+/data/
 *.ppm
 *.zip
 
