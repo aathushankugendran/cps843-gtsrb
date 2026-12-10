@@ -56,15 +56,29 @@ data/raw/
 
 ## Quick start
 
+### 1. Verify the reported numbers (no training, about a minute)
+
+The repository ships the saved test-set predictions for all seven models. This command rebuilds the paper's Table II (accuracy, 95% Wilson interval, macro-F1, errors) and Figures 2-3 from them:
+
 ```bash
 git clone https://github.com/aathushankugendran/cps843-gtsrb.git
 cd cps843-gtsrb
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+python -m src.paper_stats --split test      # writes results/paper_table_ii.md and figures/paper_fig_*.pdf
+```
+
+The committed `results/paper_table_ii.md` is the output of this command. Full scoring (bootstrap intervals, McNemar tests, family analysis) is in `results/eval_test.json`, and the original test ledger is `results/test_evaluation_log.jsonl`.
+
+### 2. Retrain everything from scratch
+
+```bash
 ./run_all.sh            # clean clone -> the seven reported models, every number and figure
 ```
 
-Variants:
+Because `results/` already holds the submitted test ledger (one test scoring per model), `run_all.sh` writes a fresh run to `results_rerun/` and `figures_rerun/` with their own ledger, so the submitted evidence is never overwritten. Choose other folders with `RESULTS_DIR=... FIGURES_DIR=... ./run_all.sh`. A full run takes several hours on a laptop.
+
+Variants (all write to the same output folders as above):
 
 ```bash
 FAST=1 ./run_all.sh                       # ~15 min smoke run (short epochs, no RBF/ablations)
