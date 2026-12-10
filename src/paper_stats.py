@@ -133,7 +133,9 @@ def figures(rows: list[dict]) -> None:
     plt.close(fig)
 
     best_b = next((r for r in rows if r["track"] == "B"), None)
-    best_a = next((r for r in sorted(rows, key=lambda r: -r["accuracy"]) if r["track"] == "A"), None)
+    # Figure 3 compares the best learned model with HOG + linear SVM: the same-resolution
+    # (32 px) comparison used in the paper, not the best HOG model overall.
+    best_a = next((r for r in rows if r["run"] == "hog_svm"), None)
     if best_b and best_a:
         short = ["Speed", "Derestr.", "Prohib.", "Priority", "Danger", "Mandat."]
         fig, axes = plt.subplots(1, 2, figsize=(7.16, 2.7))
