@@ -1,0 +1,173 @@
+{
+  "run": "resnet18_scratch",
+  "track": "deep",
+  "config": {
+    "name": "resnet18_scratch",
+    "track": "deep",
+    "seed": 1337,
+    "image_size": 64,
+    "clahe": true,
+    "clahe_clip": 2.0,
+    "clahe_grid": 8,
+    "color_space": "rgb",
+    "val_fraction": 0.2,
+    "split_mode": "track",
+    "classifier": "linear_svm",
+    "hog_orientations": 9,
+    "hog_pixels_per_cell": 8,
+    "hog_cells_per_block": 2,
+    "hog_block_norm": "L2-Hys",
+    "color_hist": false,
+    "svm_c": 1.0,
+    "rbf_c": 10.0,
+    "rbf_gamma": "scale",
+    "rbf_subsample": 10000,
+    "rf_trees": 300,
+    "arch": "resnet18",
+    "epochs": 12,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.05,
+    "class_weighted_loss": true,
+    "augment": true,
+    "aug_degrees": 10.0,
+    "aug_translate": 0.1,
+    "aug_scale": 0.1,
+    "aug_brightness": 0.3,
+    "aug_contrast": 0.3,
+    "pretrained": false,
+    "amp": true,
+    "num_workers": 2
+  },
+  "n_parameters": 11198571,
+  "pretrained_weights_loaded": false,
+  "train_seconds": 342.9,
+  "best_epoch": 12,
+  "val_accuracy": 0.985369,
+  "val_macro_f1": 0.952191,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.5489150542114534,
+      "train_accuracy": 0.6917286037832148,
+      "val_accuracy": 0.9416030534351145,
+      "val_macro_f1": 0.8703596586108622,
+      "lr": 0.0009829629131445341
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7309658103302688,
+      "train_accuracy": 0.9729815943092284,
+      "val_accuracy": 0.962086513994911,
+      "val_macro_f1": 0.9064251101178012,
+      "lr": 0.0009330127018922195
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6648063597114369,
+      "train_accuracy": 0.9881016938339341,
+      "val_accuracy": 0.9645038167938931,
+      "val_macro_f1": 0.9305615458425487,
+      "lr": 0.0008535533905932737
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6577554013406707,
+      "train_accuracy": 0.9888353695492679,
+      "val_accuracy": 0.9731552162849872,
+      "val_macro_f1": 0.9093216132272721,
+      "lr": 0.00075
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6466663569376424,
+      "train_accuracy": 0.9925675460142269,
+      "val_accuracy": 0.9790076335877863,
+      "val_macro_f1": 0.9243620985563024,
+      "lr": 0.0006294095225512604
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.633517688733546,
+      "train_accuracy": 0.9951194615458229,
+      "val_accuracy": 0.9801526717557252,
+      "val_macro_f1": 0.9255314450896907,
+      "lr": 0.0005
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.6276924582644776,
+      "train_accuracy": 0.9960126319818814,
+      "val_accuracy": 0.982442748091603,
+      "val_macro_f1": 0.9480120202636723,
+      "lr": 0.0003705904774487397
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.6215955379982802,
+      "train_accuracy": 0.9986921432900571,
+      "val_accuracy": 0.9821882951653944,
+      "val_macro_f1": 0.9479445896154488,
+      "lr": 0.0002500000000000001
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.6202066551232407,
+      "train_accuracy": 0.9986283454017671,
+      "val_accuracy": 0.9791348600508906,
+      "val_macro_f1": 0.9246716373136115,
+      "lr": 0.00014644660940672628
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.6175727512133803,
+      "train_accuracy": 0.9992344253405212,
+      "val_accuracy": 0.9843511450381679,
+      "val_macro_f1": 0.9511060175889935,
+      "lr": 6.698729810778065e-05
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.616520406734111,
+      "train_accuracy": 0.9995215158378258,
+      "val_accuracy": 0.9851145038167939,
+      "val_macro_f1": 0.9512486341984625,
+      "lr": 1.70370868554659e-05
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.6166361631733055,
+      "train_accuracy": 0.9995853137261157,
+      "val_accuracy": 0.9853689567430025,
+      "val_macro_f1": 0.9521910819882544,
+      "lr": 0.0
+    }
+  ],
+  "normalisation": {
+    "mean": [
+      0.4201280120643288,
+      0.37744367260167355,
+      0.39477556718201695
+    ],
+    "std": [
+      0.2648915349047568,
+      0.25720038031388504,
+      0.2669031787489452
+    ]
+  },
+  "environment": {
+    "python": "3.13.9",
+    "platform": "darwin",
+    "numpy": "2.5.5",
+    "sklearn": "1.10.0",
+    "skimage": "0.26.0",
+    "cv2": "5.1.0",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "cuda": null,
+    "gpu": null,
+    "git_commit": null
+  },
+  "test_accuracy": 0.986698
+}
