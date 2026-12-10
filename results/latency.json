@@ -1,0 +1,150 @@
+{
+  "results": [
+    {
+      "run": "hog_svm",
+      "track": "classical",
+      "batch_size": 1,
+      "threads": 1,
+      "preprocess": {
+        "n_timed": 500,
+        "mean_ms": 0.16801773477345705,
+        "median_ms": 0.11987506877630949,
+        "p95_ms": 0.5107839009724556,
+        "p99_ms": 0.6905387598089872,
+        "std_ms": 0.14263637010354552,
+        "min_ms": 0.10708300396800041,
+        "fps_from_median": 8342.018154467383
+      },
+      "end_to_end": {
+        "n_timed": 500,
+        "mean_ms": 0.5041483961977065,
+        "median_ms": 0.45416655484586954,
+        "p95_ms": 0.8615436847321689,
+        "p99_ms": 1.0544993379153311,
+        "std_ms": 0.1470123709282269,
+        "min_ms": 0.4280419088900089,
+        "fps_from_median": 2201.8354045012625
+      },
+      "note": "end_to_end = imread + ROI crop + resize + CLAHE + HOG + SVM predict",
+      "environment": {
+        "python": "3.13.9",
+        "platform": "darwin",
+        "numpy": "2.5.5",
+        "sklearn": "1.10.0",
+        "skimage": "0.26.0",
+        "cv2": "5.1.0",
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "cuda": null,
+        "gpu": null,
+        "git_commit": null
+      }
+    },
+    {
+      "run": "cnn32",
+      "track": "deep",
+      "arch": "compact_cnn",
+      "batch_size": 1,
+      "threads": 1,
+      "n_parameters": 293003,
+      "preprocess": {
+        "n_timed": 500,
+        "mean_ms": 0.12674874905496836,
+        "median_ms": 0.11966656893491745,
+        "p95_ms": 0.16557961935177443,
+        "p99_ms": 0.1859597791917622,
+        "std_ms": 0.016637462626021504,
+        "min_ms": 0.11062505654990673,
+        "fps_from_median": 8356.552785798227
+      },
+      "forward_only": {
+        "n_timed": 500,
+        "mean_ms": 1.1107054934836924,
+        "median_ms": 1.107895513996482,
+        "p95_ms": 1.12820795038715,
+        "p99_ms": 1.146602057851851,
+        "std_ms": 0.024490436392771042,
+        "min_ms": 1.0797909926623106,
+        "fps_from_median": 902.6121934483937
+      },
+      "end_to_end": {
+        "n_timed": 500,
+        "mean_ms": 1.2374542425386608,
+        "median_ms": 1.2316044885665178,
+        "p95_ms": 1.2752022710628808,
+        "p99_ms": 1.3063600449822843,
+        "std_ms": 0.03066960280131189,
+        "min_ms": 1.1952498462051153,
+        "fps_from_median": 811.9489732973565
+      },
+      "note": "end_to_end = imread + ROI crop + resize + CLAHE + normalise + forward",
+      "environment": {
+        "python": "3.13.9",
+        "platform": "darwin",
+        "numpy": "2.5.5",
+        "sklearn": "1.10.0",
+        "skimage": "0.26.0",
+        "cv2": "5.1.0",
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "cuda": null,
+        "gpu": null,
+        "git_commit": null
+      }
+    },
+    {
+      "run": "resnet18",
+      "track": "deep",
+      "arch": "resnet18",
+      "batch_size": 1,
+      "threads": 1,
+      "n_parameters": 11198571,
+      "preprocess": {
+        "n_timed": 500,
+        "mean_ms": 0.19210474146530032,
+        "median_ms": 0.1872499706223607,
+        "p95_ms": 0.23767530219629407,
+        "p99_ms": 0.2549637970514595,
+        "std_ms": 0.017074777742393812,
+        "min_ms": 0.17558294348418713,
+        "fps_from_median": 5340.454776448353
+      },
+      "forward_only": {
+        "n_timed": 500,
+        "mean_ms": 5.386513504665345,
+        "median_ms": 5.34618750680238,
+        "p95_ms": 5.5449725477956235,
+        "p99_ms": 5.556765298824757,
+        "std_ms": 0.08021786967968395,
+        "min_ms": 5.300750024616718,
+        "fps_from_median": 187.04918200635882
+      },
+      "end_to_end": {
+        "n_timed": 500,
+        "mean_ms": 5.578618246130645,
+        "median_ms": 5.5348745081573725,
+        "p95_ms": 5.738562543410808,
+        "p99_ms": 5.773251443170011,
+        "std_ms": 0.08465013758509217,
+        "min_ms": 5.488834111019969,
+        "fps_from_median": 180.67256963571378
+      },
+      "note": "end_to_end = imread + ROI crop + resize + CLAHE + normalise + forward",
+      "environment": {
+        "python": "3.13.9",
+        "platform": "darwin",
+        "numpy": "2.5.5",
+        "sklearn": "1.10.0",
+        "skimage": "0.26.0",
+        "cv2": "5.1.0",
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "cuda": null,
+        "gpu": null,
+        "git_commit": null
+      }
+    }
+  ],
+  "n_warmup": 50,
+  "n_timed": 500
+}
