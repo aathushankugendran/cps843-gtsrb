@@ -24,8 +24,10 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_RAW = ROOT / "data" / "raw"
 CACHE = ROOT / "cache"
 SPLITS = ROOT / "splits"
-RESULTS = ROOT / "results"
-FIGURES = ROOT / "figures"
+# Output folders can be redirected (GTSRB_RESULTS / GTSRB_FIGURES) so a fresh training run
+# gets its own results, predictions and test ledger without touching the submitted ones.
+RESULTS = ROOT / os.environ.get("GTSRB_RESULTS", "results")
+FIGURES = ROOT / os.environ.get("GTSRB_FIGURES", "figures")
 CKPT = ROOT / "checkpoints"
 
 for _p in (DATA_RAW, CACHE, SPLITS, RESULTS, FIGURES, CKPT):
