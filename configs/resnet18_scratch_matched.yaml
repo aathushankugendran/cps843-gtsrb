@@ -1,0 +1,22 @@
+# Matched control for the pre-training comparison: identical to configs/resnet18.yaml
+# (lr, schedule, normalisation, split, resolution) except that NO ImageNet weights
+# are loaded. Run with:  python -m src.train_deep --config configs/resnet18_scratch_matched.yaml --final
+name: resnet18_scratch_matched
+track: deep
+seed: 1337
+arch: resnet18
+pretrained: false
+image_size: 64
+clahe: true
+split_mode: track
+epochs: 12
+batch_size: 128
+lr: 0.0005
+weight_decay: 0.0001
+label_smoothing: 0.05
+class_weighted_loss: true
+augment: true
+amp: true
+num_workers: 2
+extra:
+  imagenet_norm: true
