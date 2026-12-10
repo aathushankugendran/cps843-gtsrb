@@ -1,0 +1,19 @@
+# Same architecture, no ImageNet weights. NOTE: this is not a perfectly matched
+# ablation of initialisation: it uses lr 0.001 (pretrained: 0.0005) and train-set
+# channel statistics (pretrained: ImageNet statistics). configs/resnet18_scratch_matched.yaml
+# is the matched control (same lr; see the comment there).
+name: resnet18_scratch
+track: deep
+seed: 1337
+arch: resnet18
+pretrained: false
+image_size: 64
+clahe: true
+split_mode: track
+epochs: 12
+batch_size: 128
+lr: 0.001
+class_weighted_loss: true
+augment: true
+amp: true
+num_workers: 2
