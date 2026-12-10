@@ -1,0 +1,14 @@
+name: hog_svm
+track: classical
+seed: 1337
+image_size: 32
+clahe: true
+split_mode: track
+val_fraction: 0.2
+classifier: linear_svm
+hog_orientations: 9
+hog_pixels_per_cell: 8
+hog_cells_per_block: 2
+hog_block_norm: L2-Hys
+color_hist: false
+svm_c: 1.0
