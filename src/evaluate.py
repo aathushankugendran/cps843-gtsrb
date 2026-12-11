@@ -14,7 +14,7 @@ What this adds beyond a plain accuracy print:
 Test-set discipline: every evaluation on the test split is appended to
 results/test_evaluation_log.jsonl, and a repeat evaluation of the same run is
 refused without --force. That makes "the test set is evaluated once per model
-family" an auditable claim rather than a promise.
+family" an auditable claim.
 """
 from __future__ import annotations
 
@@ -209,7 +209,7 @@ def evaluate_run(run: str, split: str, n_boot: int = 1000, seed: int = 1337,
             f"{prev[-1]['timestamp']} (accuracy {prev[-1]['accuracy']:.4f}).\n"
             "The protocol is one test evaluation per model family. Tune on the\n"
             "validation split. Pass --force only if you genuinely need to repeat it,\n"
-            "and disclose the repeat in the report.\n"
+            "and disclose the repeat when reporting results.\n"
         )
 
     d = load_predictions(run, split)
