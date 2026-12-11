@@ -1,13 +1,11 @@
 """Track A: HOG (+ optional colour histogram) -> linear SVM / RBF SVM / RF.
 
-A weak baseline would make the whole comparison worthless, so this track gets
-real effort: standardised features (easy to forget, costs several points),
-balanced class weights, and an optional hyperparameter sweep.
+This track is given a fair effort so the comparison is meaningful: standardised
+features, balanced class weights, and an optional hyperparameter sweep.
 
 RBF SVC is fitted on a stratified subsample by default. A full 31k x 324 RBF fit
-is O(n^2)-ish and can take 30+ minutes -- a nasty surprise at hour 7 of a
-one-day build. The subsample size is recorded in the results so the table can
-state it honestly.
+is O(n^2)-ish and can take 30+ minutes. The subsample size is recorded in the
+results so it can be reported alongside the accuracy.
 """
 from __future__ import annotations
 
@@ -156,7 +154,7 @@ def run(cfg: Config, final: bool = False, force_features: bool = False) -> dict:
 
 
 def sweep(cfg: Config, force_features: bool = False) -> dict:
-    """Small HOG/C sweep on validation. Evidence of search for the report."""
+    """Small HOG/C sweep on validation. Records the search that was run."""
     set_seed(cfg.seed)
     cache_by_key: dict = {}
     rows = []
