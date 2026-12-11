@@ -2,7 +2,7 @@
 
 Three paths, tried in this order by `--source auto`:
 
-  local        A directory you already have (``--root``). Fastest, zero risk.
+  local        A directory you already have (``--root``). Fastest option.
   torchvision  ``torchvision.datasets.GTSRB(download=True)`` -- maintained URLs,
                and the archive it fetches includes the per-class annotation CSVs
                that carry the ROI boxes.
