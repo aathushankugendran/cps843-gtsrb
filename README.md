@@ -6,6 +6,8 @@ CPS 843 — Introduction to Computer Vision | Group 19
 
 Repository: <https://github.com/aathushankugendran/cps843-gtsrb>
 
+Final report: [report/Final_Project_Report_Kugendran_Gogia.pdf](report/Final_Project_Report_Kugendran_Gogia.pdf)
+
 ---
 
 ## Overview
