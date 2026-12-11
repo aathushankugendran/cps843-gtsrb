@@ -46,7 +46,7 @@ def _images_in(d: Path) -> list[Path]:
 
 
 def read_annotations(csv_path: Path) -> pd.DataFrame:
-    """Read a GTSRB annotation CSV. Semicolon-delimited -- the classic gotcha."""
+    """Read a GTSRB annotation CSV. Semicolon-delimited -- note the delimiter."""
     df = pd.read_csv(csv_path, sep=";")
     if df.shape[1] == 1:
         # Fell back to a single mangled column => wrong delimiter for this mirror.
