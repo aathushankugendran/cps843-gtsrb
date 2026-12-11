@@ -5,8 +5,7 @@
   clahe             is the shared preprocessing doing work, or only adding latency?
   augmentation      how much of the Track A/B gap is representation vs regularisation
   split_mode        track-aware vs random splitting -- quantifies the near-duplicate
-                    leakage the protocol avoids, which is usually the single most
-                    memorable number in the report
+                    leakage the protocol avoids
 """
 from __future__ import annotations
 
