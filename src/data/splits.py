@@ -5,8 +5,8 @@ GTSRB training images come in tracks of ~30 frames of the same physical sign
 on both sides of the boundary; validation accuracy then reads ~1-2 points high
 and the test gap looks like overfitting when it is actually leakage.
 
-`split_mode="random"` deliberately reproduces that mistake so the report can
-quantify it -- one of the more interesting numbers in the study.
+`split_mode="random"` deliberately reproduces that mistake so the size of the
+leakage can be measured.
 """
 from __future__ import annotations
 
