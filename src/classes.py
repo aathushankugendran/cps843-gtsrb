@@ -75,7 +75,7 @@ CLASS_TO_FAMILY: dict[int, int] = {
 }
 
 # Published reference points from the GTSRB literature (Stallkamp et al.),
-# quoted in the report for context rather than recomputed here.
+# quoted for context rather than recomputed here.
 PUBLISHED_BASELINES: dict[str, float] = {
     "Random forest (published)": 96.14,
     "Human performance": 98.84,
