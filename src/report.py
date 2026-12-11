@@ -1,7 +1,6 @@
 """Assemble every table in the report from results/*.json.
 
-Writes results/report_tables.md. Paste the tables straight into the report, or
-read the numbers off them -- either way they cannot disagree with the figures,
+Writes results/report_tables.md. The tables cannot disagree with the figures,
 because both are generated from the same JSON files.
 """
 from __future__ import annotations
