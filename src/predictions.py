@@ -2,8 +2,7 @@
 
 Every model writes predictions to results/predictions/<run>__<split>.npz.
 evaluate.py reads only these files, so no model can score itself with its own
-metric code -- which is what makes the shared evaluation protocol real rather
-than aspirational.
+metric code -- which is what makes the shared evaluation protocol hold.
 """
 from __future__ import annotations
 
