@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Clean clone -> every number and figure in the report, in one command.
+# Clean clone -> every number and figure, in one command.
 #
 #   ./run_all.sh                      full study
 #   FAST=1 ./run_all.sh               short epochs, skip RBF + ablations (~15 min)
