@@ -9,15 +9,15 @@ benchmark times: file -> ROI crop -> resize -> CLAHE -> normalise -> network.
     # Show only images the first model gets WRONG (the interesting ones)
     python -m src.demo --models cnn32 resnet18 --samples 12 --only-errors
 
-    # An mp4 you can drop into the slides / screen-record
+    # Write an mp4 clip of the predictions
     python -m src.demo --models cnn32 resnet18 --samples 20 --clip figures/demo.mp4
 
-    # One image of your own (crop tightly around the sign for best results)
+    # Classify a single image (best results when cropped tightly around the sign)
     python -m src.demo --models cnn32 resnet18 --image path/to/sign.png
 
 IMPORTANT: this is classification, not detection. The models were trained on
 tightly cropped signs, so they classify a sign that is already located; they do
-not find signs in a full street scene. Say so in the demo and the report.
+not find signs in a full street scene.
 """
 from __future__ import annotations
 
@@ -220,7 +220,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=1337)
     ap.add_argument("--only-errors", action="store_true",
                     help="sample test images the FIRST model misclassified")
-    ap.add_argument("--image", default=None, help="classify one image of your own")
+    ap.add_argument("--image", default=None, help="classify a single image file")
     ap.add_argument("--clip", default=None, help="also write an mp4 here")
     ap.add_argument("--seconds", type=float, default=1.5, help="seconds per image in the clip")
     ap.add_argument("--out", default=None, help="PNG grid path")
