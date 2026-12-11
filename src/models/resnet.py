@@ -2,14 +2,13 @@
 
 Resolution matters: ResNet-18 downsamples by 32x, so the stock stem gives a 1x1
 final map at 32px and a 2x2 map at both 48px and 64px. 64px is used because it
-keeps larger intermediate maps (4x4 vs 3x3 at layer3). Two honest options:
+keeps larger intermediate maps (4x4 vs 3x3 at layer3). Two options:
 
   input_size >= 64 with the stock stem   (default here -- keeps every pretrained
                                           weight, final map is 2x2)
   adapt_stem=True                        (3x3/stride-1 stem, no maxpool; better
                                           for small inputs but DISCARDS the
-                                          pretrained conv1, which must be stated
-                                          in the report)
+                                          pretrained conv1)
 """
 from __future__ import annotations
 
@@ -26,8 +25,8 @@ def build_resnet18(num_classes: int = 43, pretrained: bool = True,
     from torchvision.models import ResNet18_Weights, resnet18
 
     # A failed weight download must not take the whole study down with it, but it
-    # must also never be silent: a run that fell back to random init is NOT a
-    # transfer-learning result, and the report would be wrong to call it one.
+    # must also never be silent: a run that fell back to random init is not a
+    # transfer-learning result, so the outcome is recorded in the run record.
     weights_loaded = False
     model = None
     if pretrained:
